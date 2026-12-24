@@ -1,0 +1,36 @@
+:root{--ink:#0B192C;--sea:#103B4A;--aqua:#14B8A6;--muted:#64748B}
+.block-container{max-width:1260px;padding:4rem 4% 4rem}
+h1,h2,h3{letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(1.85rem,3vw,2.6rem)}
+h3{font-size:1.22rem}
+[data-testid=stSidebar]{background:linear-gradient(165deg,#103B4A,#0B192C 46%)}
+[data-testid=stSidebar] button{border:0;background:transparent;justify-content:flex-start;padding:.8rem .9rem;border-radius:12px}
+[data-testid=stSidebar] button:hover{background:#164255;color:white}
+[data-testid=stSidebar] [kind=primary]{background:#14B8A6;color:#0B192C;font-weight:650}
+[data-testid=stSidebar] button p{text-align:left}
+[data-testid=stSidebar] [data-testid=stCaptionContainer]{color:#c5dde6;letter-spacing:.08em}
+.brand{display:flex;gap:12px;align-items:center;font-size:1.75rem;font-weight:740;letter-spacing:-.05em}
+.brand svg{width:46px}
+.tag{font-size:.81rem;color:#b9e3e5;margin:.4rem 0 1.6rem}
+[data-testid=stMetric],[data-testid=stVerticalBlockBorderWrapper]:has(>.feature),[data-testid=stPlotlyChart],.feature{background:white;border-radius:18px;border:1px solid #dce5ed;box-shadow:0 5px 16px #0b192c06}
+[data-testid=stMetricValue]{color:var(--sea);font-weight:680;font-size:clamp(1.25rem,2.1vw,2rem)}
+[data-testid=stMetricValue] div{white-space:normal;overflow:visible;text-overflow:clip}
+[data-testid=stImage] img,.scan img{max-width:100%;height:auto;border-radius:16px}
+.scan{text-align:center;background:#0B192C;border-radius:18px;padding:1rem;color:#d3eaee;font-size:.82rem}
+.scan img{display:block;margin:0 auto 10px;max-height:310px}
+.feature{padding:20px;min-height:165px;color:#405468}
+.feature strong{font-size:1.15rem;color:var(--sea);display:block;margin:.4rem 0}
+.feature span,.eyebrow{font-size:.77rem;font-weight:740;letter-spacing:.11em;color:#08776D}
+.notice{padding:12px 16px;border-left:3px solid #14B8A6;color:#354d61;background:#e4eef3;font-size:.87rem;border-radius:0 10px 10px 0}
+.export{display:inline-block;border:1px solid #9ec8c8;padding:.65rem 1rem;border-radius:12px;color:#085f5b!important;font-weight:600;text-decoration:none!important;background:#fff}
+button,.export,.feature{transition:background-color .18s,box-shadow .18s}
+.export:hover,.feature:hover{box-shadow:0 5px 14px #103b4a15}
+[data-testid=stFileUploaderDropzoneInstructions]{display:none}
+[data-testid=stFileUploaderDropzone]:not(:has([data-testid=stFileUploaderFile])) button{font-size:0}
+[data-testid=stFileUploaderDropzone]:not(:has([data-testid=stFileUploaderFile])) button>*{display:none}
+[data-testid=stFileUploaderDropzone]:not(:has([data-testid=stFileUploaderFile])) button::after{content:"CHOOSE_IMAGE";font-size:.9rem}
+@media(max-width:950px){[data-testid=stMetric]{padding:.6rem}.feature{min-height:0}}
+@media(prefers-reduced-motion:reduce){button,.export,.feature{transition:none}}
+[data-testid=stMetricLabel] p,[data-testid=stMetricLabel] div{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+[data-testid=stMetricLabel]{height:auto!important}
+[data-testid=stSidebar] [data-testid=stCaptionContainer] p{color:#bcd4df}

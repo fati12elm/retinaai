@@ -1,0 +1,20 @@
+FROM python:3.11-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp STREAMLIT_SERVER_ADDRESS=0.0.0.0 PORT=8501 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN grep -E '^torch(vision)?==' requirements.txt > /tmp/cpu.txt && \
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu -r /tmp/cpu.txt && \
+    grep -v '^pytest==' requirements.txt > /tmp/runtime.txt && \
+    pip install --no-cache-dir -r /tmp/runtime.txt && pip check
+COPY backend/requirements.txt /tmp/api.txt
+RUN pip install --no-cache-dir -r /tmp/api.txt && pip check
+COPY backend/ /app/backend/
+COPY src/ /app/src/
+COPY frontend/dist/ /app/frontend/dist/
+RUN test -f frontend/dist/index.html
+USER 10001:10001
+ENV PORT=8000
+EXPOSE 8000
+HEALTHCHECK --interval=20s --timeout=5s --start-period=60s --retries=3 CMD python -c "import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/api/health',timeout=3)"
+CMD ["sh","-c","exec python -m uvicorn backend.main:app --host 0.0.0.0 --port \"$PORT\" --no-access-log"]

@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+artifacts/
+*.pt
+*.zip
+.env*
+.streamlit/secrets.toml
+secrets/
+*.pem
+*.key
+*.pth
+*.safetensors
+uploads/
+# Private study notes
+docs/academic/
+docs/ARCHITECTURE.md
+docs/GUIDE_DEMONSTRATION.md
+docs/MODEL_CARD.md
+docs/RESULTATS_EXPERIMENTAUX.md
+docs/TEST_REPORT.md
+.restore/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.tools/
+# Private validation and derived captures
+docs/screenshots/
+.runtime/
+*.ipynb
+
+# Private experimental notebooks
+notebooks/originals/
