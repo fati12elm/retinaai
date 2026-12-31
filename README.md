@@ -104,3 +104,10 @@ See [local validation results](docs/VALIDATION.md) for the scope and limitations
 ## Rights
 
 No license is assigned here. Software, model weights, figures, and datasets may have distinct rights. Confirm authorization before redistribution, publication or public hosting.
+
+
+## Application Demo
+
+[Download the RetinaAI demonstration video (255 MB)](https://github.com/fati12elm/retinaai/releases/download/v1.0.0/RetinaAI_Demo.mov)
+
+[View the official v1.0.0 release](https://github.com/fati12elm/retinaai/releases/tag/v1.0.0)
